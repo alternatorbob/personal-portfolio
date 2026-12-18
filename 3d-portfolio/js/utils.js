@@ -315,7 +315,7 @@ export function preloadProjectMedia(project) {
         const img = new Image();
         img.onload = () => {
             projectPreloadCache.set(projectId, img);
-            console.log(`Preloaded first media for project: ${project.title}`);
+            // console.log(`Preloaded first media for project: ${project.title}`);
         };
         img.onerror = () => {
             console.warn(`Failed to preload first media for project: ${project.title}`);
@@ -331,7 +331,7 @@ export function preloadProjectMedia(project) {
 export function batchPreloadFirstMedia(projects) {
     if (!projects || projects.length === 0) return;
     
-    console.log(`Starting batch preload of first media items for ${projects.length} projects`);
+    // console.log(`Starting batch preload of first media items for ${projects.length} projects`);
     
     let loadedCount = 0;
     const totalProjects = projects.length;
@@ -343,7 +343,7 @@ export function batchPreloadFirstMedia(projects) {
             loadedCount++;
             
             if (loadedCount === totalProjects) {
-                console.log(`Completed batch preload of first media items for all projects`);
+                // console.log(`Completed batch preload of first media items for all projects`);
             }
         }, index * 100); // 100ms delay between each project
     });

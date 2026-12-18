@@ -479,7 +479,7 @@ function initIndexViewToggle() {
     if (!viewToggle || !indexView || !threeCanvas) return;
 
     viewToggle.addEventListener("click", () => {
-        console.log("viewToggle clicked");
+        // console.log("viewToggle clicked");
         if (indexView.classList.contains("active")) {
             uiSwitchState("3d");
             viewToggle.textContent = "Index";

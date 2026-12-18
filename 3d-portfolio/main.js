@@ -76,11 +76,11 @@ let bgShader;
 
 const textureManager = new THREE.LoadingManager();
 textureManager.onStart = function (url, itemsLoaded, itemsTotal) {
-    console.log("Started loading file: " + url + ".\nLoaded " + itemsLoaded + " of " + itemsTotal + " files.");
+    // console.log("Started loading file: " + url + ".\nLoaded " + itemsLoaded + " of " + itemsTotal + " files.");
 };
 
 textureManager.onLoad = function () {
-    console.log("All textures are loaded");
+    // console.log("All textures are loaded");
     texturesLoaded = true;
     checkLoadingComplete();
 };
@@ -99,7 +99,7 @@ let allProjects = []; // Store projects for batch preloading
 // Function to handle loading completion and blackout
 function checkLoadingComplete() {
     if (isInitialized && texturesLoaded && projectCoversLoaded) {
-        console.log("Loading complete - starting fade sequence");
+        // console.log("Loading complete - starting fade sequence");
 
         // Mark JavaScript as loaded and show content
         document.body.classList.add("js-loaded");
@@ -545,7 +545,7 @@ export { camera, scene, renderer, sphere };
 
 // Function to enable fallback mode when WebGL is not available
 function enableFallbackMode() {
-    console.log("Fallback mode - starting fade sequence");
+    // console.log("Fallback mode - starting fade sequence");
 
     // Mark JavaScript as loaded and show content
     document.body.classList.add("js-loaded");
