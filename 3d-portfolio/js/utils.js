@@ -95,7 +95,7 @@ function isMobileDevice() {
     cachedMobileDetection = mobileDetect;
 
     // Log detection result for debugging (only once)
-    console.log("Mobile device detected: " + mobileDetect);
+    // console.log("Mobile device detected: " + mobileDetect);
 
     return mobileDetect;
 }
