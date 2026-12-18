@@ -109,7 +109,7 @@
             "cover": "/projects/Random_Studio/Glossier/Glossier_Cover_S.webp",
             "media": [
                 {
-                    "path": "/projects/Random_Studio/Glossier/Glossier Edit.mp4",
+                    "path": "/projects/Random_Studio/Glossier/Glossier Edit_720.mp4",
                     "thumbnail": "/projects/Random_Studio/Glossier/Glossier_Thumbnail.webp"
                 }
             ],
@@ -309,28 +309,6 @@
                 {
                     "type": "paragraph",
                     "html": "<p>By masking subjects' faces with AI generated ones, FULCRUM ensures non-destructive anonymisation, that simultaneously safeguards the identity of the individuals depicted, as well as the photographic quality of the image.</p>"
-                }
-            ]
-        }
-    },
-    {
-        "title": "Physical Scrollbar",
-        "id": "Scroll",
-        "year": "2022",
-        "categories": ["Interaction", "Electronics, Code", "Graphic Design"],
-        "client": "ECAL",
-        "content": {
-            "cover": "/projects/Scroll/Scroll_Cover_S.webp",
-            "media": [
-                {
-                    "path": "/projects/Scroll/Physical_Scrollbar.mp4",
-                    "thumbnail": "/projects/Scroll/Physical-Scrollbar_Thumbnail.webp"
-                }
-            ],
-            "description": [
-                {
-                    "type": "paragraph",
-                    "html": "<p>Made in collaboration with Interaction Designer Tickie Bindner during a one week workshop with Yehwan Song. Tasked to create a project that explores the website and the mobile experiences' relationship with the space, we made the connection between the scrollbar of a webpage and the handrail of a set of stairs. We made a phone case that attached to the handrail and transmitted data from a rotary encoder, via wifi, to the web page which would scroll in increments as the user went up the steps. Each step had its own section of the website thus creating a relationship between the physical and the digital.</p>"
                 }
             ]
         }
