@@ -28,7 +28,9 @@ body {
     height: 100%;
     z-index: 1;
     pointer-events: auto;
-    transition: opacity 0.3s ease, pointer-events 0s linear 0.3s;
+    transition:
+        opacity 0.3s ease,
+        pointer-events 0s linear 0.3s;
 }
 
 .three-canvas.hide {
@@ -48,7 +50,10 @@ body {
     padding: 0 10px;
     pointer-events: auto;
     z-index: 3;
-    transition: opacity 0.15s ease-in-out, visibility 0.4s ease-in-out, transform 0.4s ease-in-out;
+    transition:
+        opacity 0.15s ease-in-out,
+        visibility 0.4s ease-in-out,
+        transform 0.4s ease-in-out;
 }
 
 .navbar.navbar-hide {
@@ -218,6 +223,7 @@ body {
     display: flex;
     justify-content: space-between;
     flex: 1;
+    min-width: 0;
     width: 100%;
     overflow: hidden;
     gap: 10vw;
@@ -226,11 +232,13 @@ body {
 }
 
 .slideshow-container {
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
     height: auto;
     position: relative;
     overflow: hidden;
-    min-height: 0; /* Allow flex item to shrink below content size */
 }
 
 .slideshow-container.desktop {
@@ -239,6 +247,12 @@ body {
 
 .slideshow-container.mobile {
     display: block;
+}
+
+.slideshow-container.desktop .slide-group {
+    display: flex;
+    width: 100%;
+    min-width: 0;
 }
 
 .slide-group {
@@ -251,11 +265,12 @@ body {
 .slideshow-container.desktop .slide {
     flex: 0 0 100%;
     width: 100%;
+    min-width: 0;
     height: auto;
     display: flex;
     justify-content: flex-start;
     align-items: flex-start;
-    overflow: hidden; /* Prevent content overflow */
+    overflow: hidden;
 }
 
 .slide img {
@@ -280,14 +295,15 @@ body {
 /* Video thumbnail container styling */
 .video-container {
     position: relative;
-    /* width: 100%; */
     height: 100%;
-    /* object-fit: contain; */
-    display: flex;
+    width: fit-content; /* shrink-wrap to the media's width inside the slide */
+    max-width: 100%;
+    display: inline-flex;
     align-items: flex-start;
     justify-content: flex-start;
     cursor: pointer;
-    overflow: hidden; /* Prevent thumbnail overflow */
+    overflow: hidden;
+    flex: 0 0 auto;
 }
 
 .video-thumbnail {
@@ -309,6 +325,30 @@ body {
     /* object-fit: contain; */
     object-position: left top;
     border-radius: 6px;
+}
+
+.video-container > video,
+.slide video {
+    display: block;
+    width: auto; /* let aspect ratio control width */
+    height: 100%; /* match your slide height */
+    max-width: 100%; /* never overflow horizontally */
+    max-height: 100%;
+    object-fit: contain; /* uncommented! */
+    object-position: left top;
+    border-radius: 6px;
+    align-self: flex-start;
+}
+
+@supports (-webkit-touch-callout: none) {
+    .video-container {
+        width: fit-content;
+        max-width: 100%;
+    }
+    .video-container > video {
+        width: auto;
+        max-width: 100%;
+    }
 }
 
 .video-play-button {
@@ -371,7 +411,9 @@ body {
 
 #blur.hide {
     opacity: 0;
-    transition: opacity 0.1s ease-in-out, visibility 0s linear 0.1s;
+    transition:
+        opacity 0.1s ease-in-out,
+        visibility 0s linear 0.1s;
     visibility: hidden;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -500,7 +542,9 @@ body {
     z-index: 1000;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.2s ease, visibility 0.2s ease;
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
     pointer-events: none;
     transform: translate(-50%, -50%);
 }
@@ -533,7 +577,9 @@ body {
     display: flex;
     flex-direction: column;
     z-index: 1000;
-    transition: transform 0.35s ease-in-out, opacity 0.35s ease-in-out;
+    transition:
+        transform 0.35s ease-in-out,
+        opacity 0.35s ease-in-out;
     transform: translate(-50%, 110%) rotate(0deg);
     opacity: 0;
     visibility: hidden;
@@ -582,7 +628,10 @@ body {
     margin: 0;
     justify-content: center;
     z-index: 1;
-    transition: opacity 0.1s ease-in-out, visibility 0.4s ease-in-out, transform 0.4s ease-in-out;
+    transition:
+        opacity 0.1s ease-in-out,
+        visibility 0.4s ease-in-out,
+        transform 0.4s ease-in-out;
 }
 
 .navbar-bottom.navbar-hide {
