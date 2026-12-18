@@ -210,9 +210,7 @@ const aboutContent = {
     title: "Info",
     description: `
        <p>I am an Interaction Designer based in Amsterdam working across 
-       interaction, digital, and sound design. Currently working as an Interaction Designer at 
-       Random Studio, I work on concept-driven work for clients in technology, fashion, and sports. 
-       I collaborate with architects on spatial projects that use contemporary technology. 
+       interaction, digital, and sound design. Previously at Random Studio. I work on concept-driven work for clients in technology, fashion, and sports. 
        Parallel to this, I have also supported artists in developing interactive installations, I also work with electronic music labels for creative direction, design and promotion.</p>
     `,
 };

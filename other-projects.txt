@@ -1,0 +1,29 @@
+{
+        "title": "Past and Future Fabrics",
+        "id": "Fabrics",
+        "year": "2025",
+        "categories": ["Sound Design"],
+        "client": "Zara",
+        "content": {
+            "cover": "/projects/Random_Studio/Zara/Zara_Cover.webp",
+            "media": [
+                {
+                    "path": "/projects/Random_Studio/Zara/Zara-Fabrics_Sound-Design_S.mp3"
+                }
+            ],
+            "description": [
+                {
+                    "type": "paragraph",
+                    "html": "<p>Random Studio designed this exhibition for Zara’s headquarters in Galicia, Spain; an in-house exhibition that inspires and educates staff on the creative potential of recycled fabrics.</p>"
+                },
+                {
+                    "type": "paragraph",
+                    "html": "<p>My role was to design the sound for the exhibition space, in collaboration with the team of architects at Random and the client, we developed this soundscape to accentuate and compliment the spatial experience of the visitors.</p>"
+                },
+                {
+                    "type": "paragraph",
+                    "html": "<p>For the full case study please visit <a href='https://random.studio/projects/past-and-future-fabrics-exhibition-for-zara'>this link</a></p>"
+                }
+            ]
+        }
+    }

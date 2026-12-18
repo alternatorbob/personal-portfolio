@@ -325,7 +325,7 @@ export class AboutCard extends Card {
             externalLinks: [
                 {
                     title: "CV",
-                    url: "/assets/files/08.08.2025_CV_Bogdan-Nastase.pdf",
+                    url: "/assets/files/18.12.2026_CV_Bogdan-Nastase.pdf",
                 },
                 {
                     title: "Instagram",
@@ -402,7 +402,7 @@ export class AboutCard extends Card {
         // Add social media links and CV as comma-separated
         const socialLinks = document.createElement("div");
         socialLinks.innerHTML =
-            '<a href="https://www.linkedin.com/in/cbogdann/" class="external-link">LinkedIn</a>, <a href="https://www.instagram.com/__bogdan__n/" class="external-link">Instagram</a>, <a href="/assets/files/08.08.2025_CV_Bogdan-Nastase.pdf" class="external-link">CV</a>';
+            '<a href="https://www.linkedin.com/in/cbogdann/" class="external-link">LinkedIn</a>, <a href="https://www.instagram.com/__bogdan__n/" class="external-link">Instagram</a>, <a href="/assets/files/18.12.2026_CV_Bogdan-Nastase.pdf" class="external-link">CV</a>';
         column2.appendChild(socialLinks);
 
         // Add columns to links grid
@@ -413,7 +413,7 @@ export class AboutCard extends Card {
         const copyrightNotice = document.createElement("div");
         copyrightNotice.id = "copyright-notice";
         copyrightNotice.className = "text-xs";
-        copyrightNotice.textContent = "© 2025 Bogdan Năstase. All Rights Reserved";
+        copyrightNotice.textContent = "© 2026 Bogdan Năstase. All Rights Reserved";
 
         // Setup external links to open in new tabs (inherited from base Card class)
         this.setupExternalLinks(description);
@@ -462,7 +462,7 @@ export class AboutCard extends Card {
             (e) => {
                 this.handleCardTouchStart(e);
             },
-            { passive: true }
+            { passive: true },
         );
 
         this.element.addEventListener(
@@ -470,7 +470,7 @@ export class AboutCard extends Card {
             (e) => {
                 this.handleCardTouchMove(e);
             },
-            { passive: false }
+            { passive: false },
         );
 
         this.element.addEventListener(
@@ -478,7 +478,7 @@ export class AboutCard extends Card {
             (e) => {
                 this.handleCardTouchEnd(e);
             },
-            { passive: true }
+            { passive: true },
         );
     }
 
@@ -1062,7 +1062,7 @@ export class ProjectCard extends Card {
                 (e) => {
                     this.handleSlideshowTouchStart(e);
                 },
-                { passive: true }
+                { passive: true },
             );
 
             slideshowContainer.addEventListener(
@@ -1070,7 +1070,7 @@ export class ProjectCard extends Card {
                 (e) => {
                     this.handleSlideshowTouchMove(e);
                 },
-                { passive: false }
+                { passive: false },
             );
 
             slideshowContainer.addEventListener(
@@ -1078,7 +1078,7 @@ export class ProjectCard extends Card {
                 (e) => {
                     this.handleSlideshowTouchEnd(e);
                 },
-                { passive: true }
+                { passive: true },
             );
         }
 
@@ -1088,7 +1088,7 @@ export class ProjectCard extends Card {
             (e) => {
                 this.handleCardTouchStart(e);
             },
-            { passive: true }
+            { passive: true },
         );
 
         this.element.addEventListener(
@@ -1096,7 +1096,7 @@ export class ProjectCard extends Card {
             (e) => {
                 this.handleCardTouchMove(e);
             },
-            { passive: false }
+            { passive: false },
         );
 
         this.element.addEventListener(
@@ -1104,7 +1104,7 @@ export class ProjectCard extends Card {
             (e) => {
                 this.handleCardTouchEnd(e);
             },
-            { passive: true }
+            { passive: true },
         );
     }
 
@@ -1495,6 +1495,30 @@ export class ProjectCard extends Card {
                         ></audio>
                     </media-theme-microvideo>
                 `;
+
+                const themeEl = slide.querySelector("media-theme-microvideo");
+                const tweakTheme = () => {
+                    const root = themeEl.shadowRoot;
+                    if (!root) return;
+
+                    const controller = themeEl?.shadowRoot?.querySelector("media-controller");
+                    if (controller) {
+                        console.log("no hide");
+
+                        controller.setAttribute("autohide", "-1");
+                    }
+                    const fullscreenBtn = root.querySelector("media-fullscreen-button");
+                    if (fullscreenBtn) {
+                        fullscreenBtn.style.display = "none";
+                        console.log("fullscreen button hidden");
+                    }
+                };
+
+                // Run right away and once the custom element finishes defining/upgrading
+                tweakTheme();
+                if (themeEl?.localName && customElements.whenDefined) {
+                    customElements.whenDefined(themeEl.localName).then(tweakTheme);
+                }
                 break;
 
             default:
@@ -1664,7 +1688,7 @@ export class ProjectCard extends Card {
             },
             {
                 rootMargin: "50px", // Start loading when video is 50px from viewport
-            }
+            },
         );
 
         observer.observe(video);
